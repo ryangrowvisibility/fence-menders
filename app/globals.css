@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: oklch(98.5% 0 0);
+  --plate: oklch(94.5% 0.005 90);
+  --ink: oklch(16% 0.008 240);
+  --shadow-ink: oklch(38% 0.012 240);
+  --signal: oklch(66% 0.19 44);
+  --redwood: oklch(46% 0.11 40);
+  --rule: oklch(84% 0.008 240);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-plate: var(--plate);
+  --color-ink: var(--ink);
+  --color-shadow-ink: var(--shadow-ink);
+  --color-signal: var(--signal);
+  --color-redwood: var(--redwood);
+  --color-rule: var(--rule);
+  --font-display: var(--font-zilla);
+  --font-body: var(--font-hanken);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--paper) !important;
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper) !important;
+  color: var(--ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: var(--font-jetbrains), ui-monospace, monospace; }
+.slab { font-family: var(--font-zilla), Georgia, serif; }
+
+.eyebrow {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, oklch(88% 0.008 240) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(88% 0.008 240) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--signal) 0 14px,
+    var(--ink) 14px 28px
+  );
+}
+
+.rule-hair { height: 1px; background: var(--rule); }
+.rule-heavy { height: 3px; background: var(--ink); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { animation: fadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.reveal-2 { animation: fadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both; }
+.reveal-3 { animation: fadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: tickerScroll 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-2, .reveal-3, .ticker-track { animation: none; }
+  * { transition: none !important; }
 }
